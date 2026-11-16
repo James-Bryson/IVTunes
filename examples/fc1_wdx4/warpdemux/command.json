@@ -1,0 +1,10 @@
+{
+  "command": "demux",
+  "save_fpts": false,
+  "save_dwell_times": false,
+  "save_boundaries": true,
+  "model_name": "WDX4_rna004_v1_0",
+  "ncores": 8,
+  "batch_size_output": 40000,
+  "minibatch_size": 1000
+}

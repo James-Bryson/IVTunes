@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ivtnorm"
+version = "0.1.0.dev0"
+description = "Per-barcode WarpDemuX cutoffs for a chosen precision, from IVT controls in the same run"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.21", "scipy>=1.7", "pandas>=1.3", "pysam>=0.19", "matplotlib>=3.5"]
+
+[project.scripts]
+ivtnorm = "ivtnorm.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

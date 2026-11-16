@@ -1,0 +1,5 @@
+barcode	ivt_contig	sample
+bc03	IVT_AmpR	sample_1
+bc04	IVT_mRFP1	sample_2
+bc05	IVT_Firefly_luciferase	sample_3
+bc07	IVT_Renilla_luciferase	sample_4
