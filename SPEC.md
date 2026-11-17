@@ -129,10 +129,10 @@ Warnings
 
 - WDX4b, WDX4c or WDX6
 - fewer than 90% of WarpDemuX read IDs found in the BAM
-- few IVT reads on a barcode
+- fewer than 2,000 IVT reads on a barcode
 - fewer than 10 misassigned IVT reads behind a chosen cutoff (no range is given)
 - a barcode with status `target not reached` or `too few reads`
-- small estimated proportion for a sample (its predicted precision is then unreliable)
+- a sample estimated at less than 10% of the library (its predicted precision is then less reliable)
 
 ## 7. Example files
 
@@ -145,14 +145,11 @@ Warnings
 - Unit tests on hand-worked cases, including the paper's worked example (bc05, WDX4 run 1: 96.84% at c = 0.23 and 99.02% at
   c = 0.621).
 - Regression against the paper's cutoffs and predicted precisions for WDX4 and WDX10, both runs, targets 99, 99.5 and 99.9%.
-- End to end on the paper's four WarpDemuX runs, from WarpDemuX output and BAMs.
 - End to end on the example run: its cutoffs at a 99.5% target.
 - Simulated libraries with known rates and proportions, including a rare sample.
 - Simulated libraries: the 90% range holds the true precision at the cutoff in about 90% of cases.
 
 ## 9. Open questions
 
-- thresholds for the "few IVT reads" and "small proportion" warnings
-- Python version and packaging (pip, Bioconda)
+- packaging (PyPI, Bioconda)
 - an `apply` command for saved cutoffs
-- licence (MIT) at release

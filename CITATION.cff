@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use ivtnorm, please cite the paper below."
+title: ivtnorm
+type: software
+authors:
+  - family-names: Bryson
+    given-names: James
+license: MIT
+preferred-citation:
+  type: article
+  title: "Systematic benchmark of demultiplexing workflows for direct RNA sequencing"
+  status: in-preparation
+  authors:
+    - family-names: Bryson
+      given-names: James
+    - family-names: Johansson
+      given-names: Lena Bjørn
+    - family-names: George
+      given-names: Anila
+    - family-names: Chen
+      given-names: Junyu
+    - family-names: Auxillos
+      given-names: Jamie
+    - family-names: Rennie
+      given-names: Sarah

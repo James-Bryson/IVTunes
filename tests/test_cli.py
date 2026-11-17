@@ -109,6 +109,24 @@ def test_calibrate_end_to_end():
         assert all(row["predicted_low"] == "" for row in rows2) and "no range with rates from another run" in out
 
 
+def test_few_ivt_reads_are_flagged():
+    with tempfile.TemporaryDirectory() as d:
+        r = run(*simulated_run(d, ivt_per_barcode=1500, sample_reads=5000), 99.0)
+        assert list(r.ivt_reads) == [1500] * 4
+        assert sum("only 1,500 IVT reads, so its rates are uncertain" in w for w in r.warnings) == 4
+    with tempfile.TemporaryDirectory() as d:
+        r = run(*simulated_run(d, ivt_per_barcode=2000, sample_reads=5000), 99.0)
+        assert not any("IVT reads, so" in w for w in r.warnings)
+        assert not any("of the library" in w for w in r.warnings)     # every sample at 14% or more
+
+
+def test_small_samples_are_flagged():
+    with tempfile.TemporaryDirectory() as d:
+        r = run(*simulated_run(d, proportions=(0.5, 0.24, 0.2, 0.06), sample_reads=5000), 99.0)
+        flagged = [w for w in r.warnings if "of the library, so its predicted precision is less reliable" in w]
+        assert len(flagged) == 1 and flagged[0].startswith("bc07 (s4): the sample is ")
+
+
 def test_errors_are_reported_plainly():
     with tempfile.TemporaryDirectory() as d:
         wdx, bam, design = simulated_run(d, ivt_per_barcode=500, sample_reads=2000)

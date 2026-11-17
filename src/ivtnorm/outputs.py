@@ -87,8 +87,8 @@ def write_log(r: Run, path: str, inputs: dict) -> None:
               f"self-check: WarpDemuX's calls reproduced for {r.agreement:.3%} of reads",
               f"rates from: {r.rates_from}", ""]
     for i, b in enumerate(r.design.barcodes):
-        lines.append(f"{r.name(i)}: IVT calls {r.ivt_calls[i]:,.0f}; sample calls {res.calls_curve[i, 0]:,.0f}; "
-                     f"estimated proportion {res.proportions[i]:.4f}; status {res.status[i]}"
+        lines.append(f"{r.name(i)}: IVT reads {r.ivt_reads[i]:,} ({r.ivt_calls[i]:,.0f} called to a loaded barcode); "
+                     f"sample calls {res.calls_curve[i, 0]:,.0f}; estimated proportion {res.proportions[i]:.4f}; status {res.status[i]}"
                      + (f"; predicted {r.predicted_text(i)}" if res.cutoff_bin[i] >= 0 else ""))
     lines += ["", "warnings:"] + ([f"  {w}" for w in r.warnings] or ["  none"])
     with open(path, "w") as fh:

@@ -8,3 +8,4 @@ out/
 .DS_Store
 .venv/
 devdata/
+example_out/

@@ -13,8 +13,8 @@ from .warpdemux import SELF_CHECK, Predictions, published_thresholds, read_predi
 
 MIN_FOUND = 0.9               # share of WarpDemuX's reads expected in the BAM
 MIN_EVIDENCE = 10             # misassigned IVT reads behind a cutoff
-FEW_IVT_READS = 1000          # provisional: to be set from the paper's Figure 4E
-SMALL_PROPORTION = 0.01       # provisional: to be set from the paper's Figure 6
+FEW_IVT_READS = 2000          # IVT reads on a barcode (from the paper's Figure 4E)
+SMALL_PROPORTION = 0.10       # a sample's estimated share of the library (from the paper's Figure 6)
 
 
 @dataclass
@@ -26,6 +26,7 @@ class Run:
     agreement: float                  # share of WarpDemuX's calls reproduced (self-check)
     reads_in_bam: float               # share of WarpDemuX's reads found in the BAM
     ivt_calls: np.ndarray             # in-panel calls of each barcode's IVT reads
+    ivt_reads: np.ndarray             # each barcode's IVT reads that pass the alignment filter, called or not
     result: Calibration
     published_precision: np.ndarray   # predicted precision at WarpDemuX's thresholds
     rates_from: str                   # "this run" or the rates file
@@ -76,6 +77,7 @@ def run(warpdemux: str, bam: str, design_path: str, target: float, model: str | 
     read_class = np.fromiter((reads.classes.get(r, -9) for r in pred.read_id), dtype=int, count=len(pred.read_id))
     ivt, sample = count_calls(pred.barcode, pred.score_bin, read_class, design.barcodes)
     ivt_calls = ivt.sum((1, 2))
+    ivt_reads = np.bincount(read_class[read_class >= 0], minlength=len(design.barcodes))
     if rates is None:
         absent = [i for i in range(len(design.barcodes)) if ivt_calls[i] == 0]
         if absent:
@@ -94,8 +96,8 @@ def run(warpdemux: str, bam: str, design_path: str, target: float, model: str | 
         thin = ~(result.misassigned_behind >= MIN_EVIDENCE)
         low[thin], high[thin] = np.nan, np.nan
         prior = prior_applies(ivt, result.cutoff_bin)
-    r = Run(design, pred, target, thresholds, agreement, reads.found / max(len(pred.read_id), 1), ivt_calls, result, published,
-            "this run" if rates is None else rates_from or "another run", low, high, prior)
+    r = Run(design, pred, target, thresholds, agreement, reads.found / max(len(pred.read_id), 1), ivt_calls, ivt_reads, result,
+            published, "this run" if rates is None else rates_from or "another run", low, high, prior)
     r.warnings = warnings(r, own_rates=rates is None)
     return r
 
@@ -112,8 +114,8 @@ def warnings(r: Run, own_rates: bool) -> list:
             out.append(f"{name}: only about {res.estimated_reads[i]:.0f} reads estimated for this sample, so it has probably failed "
                        f"or is missing; no cutoff set and its reads are unassigned")
             continue
-        if own_rates and r.ivt_calls[i] < FEW_IVT_READS:
-            out.append(f"{name}: only {r.ivt_calls[i]:.0f} IVT reads, so its rates are uncertain")
+        if own_rates and r.ivt_reads[i] < FEW_IVT_READS:
+            out.append(f"{name}: only {r.ivt_reads[i]:,} IVT reads, so its rates are uncertain")
         if res.status[i] == NOT_REACHED:
             out.append(f"{name}: the target is out of reach; the best cutoff, {res.cutoff[i]:.3f}, gives a predicted "
                        f"{res.predicted[i]:.2f}%")

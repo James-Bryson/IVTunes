@@ -1,0 +1,42 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}, ${{ matrix.versions }} dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.11"
+            versions: oldest
+            resolution: lowest-direct
+          - python: "3.15"
+            versions: newest
+            resolution: highest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: |
+          python -m pip install uv
+          uv pip install --system --resolution ${{ matrix.resolution }} -r pyproject.toml --extra test
+          uv pip install --system --no-deps .
+      - name: Tests
+        run: pytest -q
+      - name: Example
+        run: |
+          ivtnorm calibrate --warpdemux examples/fc1_wdx4/warpdemux --bam examples/fc1_wdx4/reads.bam \
+            --design examples/fc1_wdx4/design.tsv --target 99.5 --out example_out
+          test "$(cut -f4 example_out/cutoffs.tsv | tail -n +2 | paste -sd ' ' -)" = "0.144 0.863 0.829 0.712"

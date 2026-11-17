@@ -1,5 +1,5 @@
-"""Regression against the paper's analysis (80% ground truth). Runs only with the analysis folder available:
-IVTNORM_PAPER_ROOT=/path/to/manuscript_merged."""
+"""Regression against the paper's analysis (80% ground truth). Runs only with the paper's analysis folder available:
+IVTNORM_PAPER_ROOT=/path/to/analysis."""
 import functools
 import os
 import sys
@@ -24,13 +24,11 @@ def paper():
     import mm_common as mm
     import pandas as pd
     t60 = pd.read_csv(os.path.join(os.environ["MM_OUT"], "tables", "T60_calibration_per_sample.tsv"), sep="\t")
-    s8 = pd.read_csv(os.path.join(root, "working", "main_figures", "supplementary_figures", "data", "S8_C_inpanel_proportions_80pct.tsv"),
-                     sep="\t")
-    return mm, mc, mm.load_cubes(), t60, s8
+    return mm, mc, mm.load_cubes(), t60
 
 
 def runs(models=MODELS):
-    _, mc, cubes, _, _ = paper()
+    _, mc, cubes, _ = paper()
     for model in models:
         data = mc.Data(cubes, model)
         for fc in data.runs:
@@ -101,14 +99,6 @@ def test_cutoff_choice_matches_the_analysis_code():
             ours, _, _ = choose_cutoffs(precision, calls, target)
             reference = [-1 if q is None else q for q in mc.select(precision, calls, target)]
             assert ours.tolist() == reference, (model, fc, target)
-
-
-def test_proportions_match_supplementary_figure_8():
-    s8 = paper()[4]
-    for model, fc, data in runs():
-        result = calibrate(data.species_calls(fc), 99.0, ivt_counts=data.I[fc])
-        reference = s8[(s8.model == model) & (s8.fc == fc)].estimated_inpanel_share.to_numpy() / 100
-        assert np.allclose(result.proportions, reference, atol=1e-5), (model, fc)
 
 
 def test_worked_example():

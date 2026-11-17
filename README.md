@@ -5,6 +5,17 @@ sequenced in the same run (IVT normalisation; Bryson et al., in preparation).
 
 In development. The design is in [SPEC.md](SPEC.md).
 
+## Installation
+
+ivtnorm needs Python 3.11 or later and runs on Linux and macOS (pysam, which reads the BAM, does not support Windows; use WSL
+there). From a copy of this repository:
+
+```
+pip install .
+```
+
+This installs the `ivtnorm` command and its dependencies.
+
 ## Usage
 
 ```
@@ -65,7 +76,17 @@ misassignment rates at lower cutoffs (the evidence prior).
 ## Tests
 
 ```
-python tests/run.py          # or: pytest
+python tests/run.py          # or: pip install ".[test]", then pytest
 ```
 
 The regression tests against the paper's analysis run when `IVTNORM_PAPER_ROOT` points to the analysis folder.
+
+## Citing ivtnorm
+
+If you use ivtnorm, please cite:
+
+Bryson, J. et al. Systematic benchmark of demultiplexing workflows for direct RNA sequencing. In preparation.
+
+## Licence
+
+MIT; see [LICENSE](LICENSE).
