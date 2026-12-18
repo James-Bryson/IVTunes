@@ -10,13 +10,18 @@ The design is in [SPEC.md](SPEC.md).
 IVTunes needs Python 3.11 or later and runs on Linux and macOS (pysam, which reads the BAM, does not support Windows; use WSL
 there).
 
+In the folder where you want the copy, clone the repository and install it in an environment of its own:
+
 ```
 git clone https://github.com/James-Bryson/IVTunes.git
 cd IVTunes
+python3 -m venv env
+source env/bin/activate
 pip install .
 ```
 
-This installs the `ivtunes` command and its dependencies.
+This installs the `ivtunes` command and its dependencies into the folder `env`. In a new terminal, run `source env/bin/activate`
+again before using `ivtunes`. Any other Python environment will do in its place.
 
 ## Example
 
@@ -99,6 +104,8 @@ The example is in `examples/walkthrough`: 74,007 basecalled reads (`basecalled.b
 and the design table (`design.tsv`). Besides IVTunes it needs [minimap2](https://github.com/lh3/minimap2),
 [samtools](https://www.htslib.org) and about 3 GB of memory, and takes under a minute. `./run.sh` in that folder runs every step in
 one go.
+
+Start in the repository folder, with IVTunes installed ([Installation](#installation)):
 
 ```
 cd examples/walkthrough
