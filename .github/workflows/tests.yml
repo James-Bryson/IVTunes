@@ -52,11 +52,13 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: |
-          sudo apt-get update
+          # the machine also lists software sources of its own, and one of them failing to refresh must not stop the job;
+          # minimap2 and samtools come from Ubuntu's sources, and the install below fails if those could not be read
+          sudo apt-get update || echo "apt-get update reported an error; carrying on with the sources that did refresh"
           sudo apt-get install -y minimap2 samtools
           python -m pip install .
           minimap2 --version
-          samtools --version | head -n 1
+          samtools --version | sed -n 1p
       - name: Downloads retry on a refused or dropped connection
         run: printf 'retry = 5\nretry-delay = 10\nretry-connrefused\nfail\n' > ~/.curlrc
       - name: Walkthrough
