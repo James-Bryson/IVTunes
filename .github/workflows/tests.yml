@@ -40,3 +40,26 @@ jobs:
           ivtunes calibrate --warpdemux examples/fc1_wdx4/warpdemux --bam examples/fc1_wdx4/reads.bam \
             --design examples/fc1_wdx4/design.tsv --target 99.5 --out example_out
           test "$(cut -f4 example_out/cutoffs.tsv | tail -n +2 | paste -sd ' ' -)" = "0.144 0.863 0.829 0.712"
+
+  walkthrough:
+    name: Walkthrough of the README (mapping included)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y minimap2 samtools
+          python -m pip install .
+          minimap2 --version
+          samtools --version | head -n 1
+      - name: Downloads retry on a refused or dropped connection
+        run: printf 'retry = 5\nretry-delay = 10\nretry-connrefused\nfail\n' > ~/.curlrc
+      - name: Walkthrough
+        run: ./examples/walkthrough/run.sh
+      - name: Compare with the README's table
+        run: python checks/check_walkthrough.py examples/walkthrough/ivtunes_out/cutoffs.tsv

@@ -150,6 +150,8 @@ Warnings
   c = 0.621).
 - Regression against the paper's cutoffs and predicted precisions for WDX4 and WDX10, both runs, targets 99, 99.5 and 99.9%.
 - End to end on the example run: its cutoffs at a 99.5% target.
+- The README's walkthrough, from basecalled reads through mapping to cutoffs, compared with the README's table within a margin
+  (`checks/check_walkthrough.py`; run by the automatic tests on GitHub, which install minimap2 and samtools).
 - Simulated libraries with known rates and proportions, including a rare sample.
 - Simulated libraries: the 90% range holds the true precision at the cutoff in about 90% of cases.
 
