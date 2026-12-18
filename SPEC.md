@@ -1,4 +1,4 @@
-# IVTunes specification (draft 0.1)
+# IVTunes specification (version 1.0)
 
 ## 1. Purpose
 
