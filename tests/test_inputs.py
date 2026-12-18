@@ -50,6 +50,9 @@ def test_design_table():
         write(f"{d}/bad.tsv", "bc\tivt\nbc03\tIVT_A\n")
         with raises(ValueError, "first columns"):
             read_design(f"{d}/bad.tsv")
+        write(f"{d}/spaces.tsv", "barcode  ivt_contig\nbc03  IVT_A\nbc04  IVT_B\n")
+        with raises(ValueError, "tab-separated"):
+            read_design(f"{d}/spaces.tsv")
 
 
 HEADER = "#read_id,predicted_barcode,confidence_score,p03,p04,p05,p07,p-1\n"

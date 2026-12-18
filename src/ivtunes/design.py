@@ -38,7 +38,7 @@ def read_design(path) -> Design:
         raise ValueError(f"{path}: empty design table")
     header = [h.strip().lower() for h in rows[0]]
     if header[:2] != ["barcode", "ivt_contig"]:
-        raise ValueError(f"{path}: the first columns must be 'barcode' and 'ivt_contig', found {rows[0][:2]}")
+        raise ValueError(f"{path}: the table must be tab-separated, with 'barcode' and 'ivt_contig' as its first columns; found {rows[0][:2]}")
     with_sample = len(header) > 2 and header[2] == "sample"
     barcodes, contigs, samples = [], [], []
     for r in rows[1:]:

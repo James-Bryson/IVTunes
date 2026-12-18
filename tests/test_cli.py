@@ -145,6 +145,26 @@ def test_errors_are_reported_plainly():
         assert code == 1 and "cannot be combined" in err
 
 
+def test_design_mistakes_are_caught():
+    with tempfile.TemporaryDirectory() as d:
+        wdx, bam, design = simulated_run(d, ivt_per_barcode=2000, sample_reads=8000)
+        args = ["calibrate", "--warpdemux", wdx, "--bam", bam, "--target", "99", "--out", f"{d}/out"]
+        # two IVTs swapped between their barcodes: an error naming the table
+        with open(f"{d}/swapped.tsv", "w") as fh:
+            fh.write("barcode\tivt_contig\nbc03\tIVT_B\nbc04\tIVT_A\nbc05\tIVT_C\nbc07\tIVT_D\n")
+        code, _, err = cli(*args, "--design", f"{d}/swapped.tsv")
+        assert code == 1 and "IVT_B is on bc03 in the design table" in err and "called bc04" in err
+        # a loaded barcode left out: the run goes ahead with a warning
+        with open(f"{d}/short.tsv", "w") as fh:
+            fh.write("barcode\tivt_contig\nbc03\tIVT_A\nbc04\tIVT_B\nbc05\tIVT_C\n")
+        code, out, err = cli(*args, "--design", f"{d}/short.tsv")
+        assert code == 0, err
+        assert "bc07 receives" in out and "is not in the design table" in out
+        # the right table gives neither
+        code, out, err = cli(*args, "--design", design)
+        assert code == 0 and "design table" not in out
+
+
 def test_rates_from_another_run_need_no_ivt_sequences():
     # a run without IVT controls, mapped to the genome alone: an error with its own rates, the same cutoffs with saved ones
     with tempfile.TemporaryDirectory() as d:

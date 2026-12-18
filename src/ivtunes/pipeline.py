@@ -15,6 +15,8 @@ MIN_FOUND = 0.9               # share of WarpDemuX's reads expected in the BAM
 MIN_EVIDENCE = 10             # misassigned IVT reads behind a cutoff
 FEW_IVT_READS = 2000          # IVT reads on a barcode (from the paper's Figure 4E)
 SMALL_PROPORTION = 0.10       # a sample's estimated share of the library (from the paper's Figure 6)
+UNLISTED_CALLS = 0.05         # share of the calls going to a barcode outside the design (about 1% each for the unloaded
+                              # barcodes of the paper's WDX10 runs, 17% or more for a loaded one)
 
 
 @dataclass
@@ -84,6 +86,13 @@ def run(warpdemux: str, bam: str, design_path: str, target: float, model: str | 
             raise ValueError("no IVT reads passing the alignment filter were called to a loaded barcode for "
                              + ", ".join(f"{design.ivt_contigs[i]} (bc{design.barcodes[i]:02d})" for i in absent)
                              + "; check the design table and that the IVT was in this run")
+        per = ivt.sum(2)                              # each barcode's IVT reads, by the barcode they were called
+        swapped = [(i, int(per[i].argmax())) for i in range(len(design.barcodes))
+                   if per[i].argmax() != i and per[i].max() > ivt_calls[i] / 2]
+        if swapped:
+            raise ValueError("; ".join(f"{design.ivt_contigs[i]} is on bc{design.barcodes[i]:02d} in the design table, but "
+                                       f"{per[i, j] / ivt_calls[i]:.0%} of its reads are called bc{design.barcodes[j]:02d}"
+                                       for i, j in swapped) + ". Check which IVT is on which barcode in the design table")
         result = calibrate(sample, target, ivt_counts=ivt)
     else:
         result = calibrate(sample, target, rates=rates)
@@ -107,6 +116,12 @@ def warnings(r: Run, own_rates: bool) -> list:
     if r.reads_in_bam < MIN_FOUND:
         out.append(f"only {r.reads_in_bam:.1%} of WarpDemuX's reads are in the BAM; check that both come from the same run "
                    f"(splitting reads during basecalling also changes read IDs)")
+    called = r.pred.barcode[r.pred.barcode >= 0]
+    for b in sorted(set(r.pred.barcodes) - set(r.design.barcodes)):
+        share = float(np.mean(called == b)) if len(called) else 0.0
+        if share > UNLISTED_CALLS:
+            out.append(f"bc{b:02d} receives {share:.1%} of the calls but is not in the design table; if it was loaded, add it, "
+                       f"as the cutoffs of the other barcodes are wrong without it")
     res = r.result
     for i in range(len(r.design.barcodes)):
         name = r.name(i)

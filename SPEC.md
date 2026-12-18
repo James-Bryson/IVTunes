@@ -123,11 +123,13 @@ Errors
 - rRNA or tRNA model, design barcodes missing from the WarpDemuX columns, or columns that do not match `--model`
 - applying the thresholds of 4.10 to the predictions of 4.1 reproduces `predicted_barcode` for fewer than 99.9% of reads
 - a loaded barcode with no IVT reads and no `--rates`
+- an IVT whose reads are mostly called to another loaded barcode than the one the design table gives it
 - `--rates` from a different model or set of loaded barcodes
 
 Warnings
 
 - WDX4b, WDX4c or WDX6
+- a barcode of the model that is not in the design table but receives more than 5% of the calls
 - fewer than 90% of WarpDemuX read IDs found in the BAM
 - fewer than 2,000 IVT reads on a barcode
 - fewer than 10 misassigned IVT reads behind a chosen cutoff (no range is given)
