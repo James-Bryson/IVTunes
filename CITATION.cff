@@ -8,7 +8,7 @@ authors:
 license: MIT
 preferred-citation:
   type: article
-  title: "Systematic benchmark of demultiplexing workflows for direct RNA sequencing"
+  title: "Benchmarking and IVT-based recalibration of barcode demultiplexing for nanopore direct RNA sequencing"
   status: in-preparation
   authors:
     - family-names: Bryson

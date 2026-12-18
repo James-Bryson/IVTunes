@@ -287,7 +287,7 @@ Supplementary Figure 7. They need the paper's analysis files, which are not in t
 
 If you use IVTunes, please cite:
 
-Bryson, J. et al. Systematic benchmark of demultiplexing workflows for direct RNA sequencing. In preparation.
+Bryson, J. et al. Benchmarking and IVT-based recalibration of barcode demultiplexing for nanopore direct RNA sequencing. In preparation.
 
 ## Licence
 
