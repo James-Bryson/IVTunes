@@ -63,7 +63,7 @@ def summary(r, out: str) -> str:
     rows += ["", "predicted: " + r.range_note()]
     if r.warnings:
         rows += ["", "warnings:"] + [f"  {w}" for w in r.warnings]
-    rows += ["", f"written to {out}/: cutoffs.tsv, assignments.tsv.gz, report.pdf, ivtunes.log"]
+    rows += ["", f"written to {os.path.normpath(out)}/: cutoffs.tsv, assignments.tsv.gz, report.pdf, ivtunes.log"]
     return "\n".join(rows)
 
 
