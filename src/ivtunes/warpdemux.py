@@ -52,14 +52,14 @@ def model_from_run(run_dir: str):
 
 
 def check_model(model: str, n_barcodes: int) -> list:
-    """Errors for models ivtnorm does not accept; warnings for untested ones."""
+    """Errors for models IVTunes does not accept; warnings for untested ones."""
     if re.search(r"rRNA|tRNA", model):
         raise ValueError(f"{model}: rRNA and tRNA models are not supported")
     m = re.match(r"WDX(\d+)", model)
     if m and int(m.group(1)) != n_barcodes:
         raise ValueError(f"model {model} should have {m.group(1)} barcodes, but the predictions have {n_barcodes}")
     if model not in VALIDATED:
-        return [f"model {model} has not been validated with ivtnorm (validated: {', '.join(sorted(VALIDATED))})"]
+        return [f"model {model} has not been validated with IVTunes (validated: {', '.join(sorted(VALIDATED))})"]
     return []
 
 

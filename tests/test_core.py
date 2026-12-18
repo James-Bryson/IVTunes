@@ -3,7 +3,7 @@ import re
 
 import numpy as np
 
-from ivtnorm import (CALIBRATED, TOO_FEW, calibrate, choose_cutoffs, cumulative, evidence_prior, misassigned_into,
+from ivtunes import (CALIBRATED, TOO_FEW, calibrate, choose_cutoffs, cumulative, evidence_prior, misassigned_into,
                      precision_range, predicted_precision, prior_applies, proportions, transfer_rates)
 
 

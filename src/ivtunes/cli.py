@@ -1,4 +1,4 @@
-"""Command line: ivtnorm calibrate."""
+"""Command line: ivtunes calibrate."""
 from __future__ import annotations
 
 import argparse
@@ -9,9 +9,9 @@ from . import __version__
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(prog="ivtnorm", description="Per-barcode WarpDemuX cutoffs for a chosen precision, from IVT "
+    parser = argparse.ArgumentParser(prog="ivtunes", description="Per-barcode WarpDemuX cutoffs for a chosen precision, from IVT "
                                                                   "controls sequenced in the same run.")
-    parser.add_argument("--version", action="version", version=f"ivtnorm {__version__}")
+    parser.add_argument("--version", action="version", version=f"ivtunes {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
     c = sub.add_parser("calibrate", help="set a cutoff per barcode for a target precision")
     c.add_argument("--warpdemux", required=True, metavar="DIR", help="WarpDemuX output folder")
@@ -21,7 +21,7 @@ def main(argv=None) -> int:
     c.add_argument("--model", metavar="NAME", help="WarpDemuX model, if the output folder has no command.json")
     c.add_argument("--rates", metavar="FILE", help="rates saved from a run with the same model and loaded barcodes")
     c.add_argument("--save-rates", metavar="FILE", help="save this run's rates for use with --rates")
-    c.add_argument("--out", default="ivtnorm_out", metavar="DIR", help="output folder (default: ivtnorm_out)")
+    c.add_argument("--out", default="ivtunes_out", metavar="DIR", help="output folder (default: ivtunes_out)")
     args = parser.parse_args(argv)
 
     from .outputs import read_rates, write_assignments, write_cutoffs, write_log, write_rates
@@ -43,9 +43,9 @@ def main(argv=None) -> int:
         write_report(r, os.path.join(args.out, "report.pdf"))
         if args.save_rates:
             write_rates(r, args.save_rates)
-        write_log(r, os.path.join(args.out, "ivtnorm.log"), {k: v for k, v in vars(args).items() if v is not None and k != "command"})
+        write_log(r, os.path.join(args.out, "ivtunes.log"), {k: v for k, v in vars(args).items() if v is not None and k != "command"})
     except (ValueError, OSError) as e:
-        print(f"ivtnorm: error: {e}", file=sys.stderr)
+        print(f"ivtunes: error: {e}", file=sys.stderr)
         return 1
     print(summary(r, args.out))
     return 0
@@ -53,7 +53,7 @@ def main(argv=None) -> int:
 
 def summary(r, out: str) -> str:
     res = r.result
-    rows = [f"ivtnorm: {r.pred.model}, target {r.target:g}%", "",
+    rows = [f"IVTunes: {r.pred.model}, target {r.target:g}%", "",
             f"  {'barcode':<22}{'status':<20}{'cutoff':>8}{'predicted':>24}{'retention':>11}"]
     for i in range(len(r.design.barcodes)):
         cut = "" if res.cutoff_bin[i] < 0 else f"{res.cutoff[i]:.3f}"
@@ -63,7 +63,7 @@ def summary(r, out: str) -> str:
     rows += ["", "predicted: " + r.range_note()]
     if r.warnings:
         rows += ["", "warnings:"] + [f"  {w}" for w in r.warnings]
-    rows += ["", f"written to {out}/: cutoffs.tsv, assignments.tsv.gz, report.pdf, ivtnorm.log"]
+    rows += ["", f"written to {out}/: cutoffs.tsv, assignments.tsv.gz, report.pdf, ivtunes.log"]
     return "\n".join(rows)
 
 

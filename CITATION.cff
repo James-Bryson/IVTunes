@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use ivtnorm, please cite the paper below."
-title: ivtnorm
+message: "If you use IVTunes, please cite the paper below."
+title: IVTunes
 type: software
 authors:
   - family-names: Bryson

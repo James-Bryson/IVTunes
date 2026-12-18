@@ -1,5 +1,5 @@
 """Regression against the paper's analysis (80% ground truth). Runs only with the paper's analysis folder available:
-IVTNORM_PAPER_ROOT=/path/to/analysis."""
+IVTUNES_PAPER_ROOT=/path/to/analysis."""
 import functools
 import os
 import sys
@@ -7,7 +7,7 @@ import unittest
 
 import numpy as np
 
-from ivtnorm import GRID, calibrate, choose_cutoffs, evidence_prior, prior_applies, transfer_rates
+from ivtunes import GRID, calibrate, choose_cutoffs, evidence_prior, prior_applies, transfer_rates
 
 MODELS = ("WDX4", "WDX10")
 TARGETS = (99.0, 99.5, 99.9)
@@ -15,9 +15,9 @@ TARGETS = (99.0, 99.5, 99.9)
 
 @functools.lru_cache(maxsize=1)
 def paper():
-    root = os.environ.get("IVTNORM_PAPER_ROOT")
+    root = os.environ.get("IVTUNES_PAPER_ROOT")
     if not root:
-        raise unittest.SkipTest("IVTNORM_PAPER_ROOT not set")
+        raise unittest.SkipTest("IVTUNES_PAPER_ROOT not set")
     os.environ.update(MM_REF="aln80", MM_OUT=os.path.join(root, "versions", "H_aln80"), MM_LAYOUT="B")
     sys.path.insert(0, os.path.join(root, "scripts"))
     import mm_calib as mc

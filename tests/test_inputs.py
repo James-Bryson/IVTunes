@@ -9,10 +9,10 @@ import tempfile
 import numpy as np
 import pysam
 
-from ivtnorm.bam import classify_reads
-from ivtnorm.counts import count_calls
-from ivtnorm.design import barcode_number, read_design
-from ivtnorm.warpdemux import published_thresholds, read_predictions, self_check
+from ivtunes.bam import classify_reads
+from ivtunes.counts import count_calls
+from ivtunes.design import barcode_number, read_design
+from ivtunes.warpdemux import published_thresholds, read_predictions, self_check
 
 
 @contextlib.contextmanager

@@ -27,7 +27,7 @@ def write_report(r: Run, path: str) -> None:
                              left=0.09, right=0.97, top=1 - 0.75 / fig.get_figheight(), bottom=0.25 / fig.get_figheight())
     grid = outer[0].subgridspec(nrows, ncols, hspace=0.55, wspace=0.28)
     bottom = outer[1].subgridspec(2, 1, height_ratios=[table_h, notes_h], hspace=0.12)
-    fig.suptitle(f"ivtnorm: {r.pred.model}, target {r.target:g}% (rates from {r.rates_from})", x=0.09, ha="left", fontsize=11)
+    fig.suptitle(f"IVTunes: {r.pred.model}, target {r.target:g}% (rates from {r.rates_from})", x=0.09, ha="left", fontsize=11)
     x = np.arange(GRID + 1) / GRID
     for i in range(n):
         ax = fig.add_subplot(grid[i // ncols, i % ncols])
@@ -45,7 +45,7 @@ def write_report(r: Run, path: str) -> None:
         if res.cutoff_bin[i] >= 0:
             k = res.cutoff_bin[i]
             ax.axvline(k / GRID, color="#1f6fb4", lw=0.8, alpha=0.6)
-            ax.plot(k / GRID, p[k], "o", ms=6, color="#1f6fb4", zorder=4, label="ivtnorm cutoff")
+            ax.plot(k / GRID, p[k], "o", ms=6, color="#1f6fb4", zorder=4, label="IVTunes cutoff")
         ax.set_title(f"{r.name(i)}: {res.status[i]}", loc="left", fontsize=9.5)
         ax.set_xlabel("confidence cutoff", fontsize=8.5)
         ax.set_ylabel("predicted precision (%)", fontsize=8.5)

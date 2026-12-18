@@ -1,8 +1,8 @@
-# ivtnorm specification (draft 0.1)
+# IVTunes specification (draft 0.1)
 
 ## 1. Purpose
 
-ivtnorm sets a confidence cutoff for each barcode of a WarpDemuX run so that the barcode reaches a chosen precision. It uses IVT
+IVTunes sets a confidence cutoff for each barcode of a WarpDemuX run so that the barcode reaches a chosen precision. It uses IVT
 control RNAs sequenced in the same run (IVT normalisation; Bryson et al., in preparation). The precision of each barcode at every
 cutoff is predicted from two quantities measured in the run:
 
@@ -22,12 +22,12 @@ Sample reads are used only through their calls, so no ground truth is needed for
 ## 3. Usage and inputs
 
 ```
-ivtnorm calibrate --warpdemux wdx_out/ --bam run.bam --design design.tsv --target 99.5 --out ivtnorm_out/
+ivtunes calibrate --warpdemux wdx_out/ --bam run.bam --design design.tsv --target 99.5 --out ivtunes_out/
 ```
 
 ### 3.1 WarpDemuX output (`--warpdemux`, required)
 
-The folder as written by WarpDemuX. ivtnorm reads every `predictions/barcode_predictions_*.csv.gz` in it and uses the columns
+The folder as written by WarpDemuX. IVTunes reads every `predictions/barcode_predictions_*.csv.gz` in it and uses the columns
 `read_id`, `predicted_barcode` (-1 below WarpDemuX's thresholds), `confidence_score`, the barcode probabilities (`p03`, `p04`, ...)
 and `p-1`, the reject class.
 
@@ -62,7 +62,7 @@ Precision in percent. There is no default.
 |---|---|---|
 | `--rates FILE` | | Use rates saved from another run instead of this run's IVT reads. Requires the same model and the same loaded barcodes. Proportions still come from this run. |
 | `--save-rates FILE` | | Save this run's rates for use with `--rates`. |
-| `--out DIR` | `ivtnorm_out` | Output folder. |
+| `--out DIR` | `ivtunes_out` | Output folder. |
 
 The minimum number of calls (100) and the evidence prior (10) are fixed at the values used in the paper.
 
@@ -114,7 +114,7 @@ reads are behind the cutoff, or with `--rates`.
 | `assignments.tsv.gz` | Every read in the WarpDemuX output: `read_id`, barcode or `unassigned`, score. |
 | `report.pdf` | Predicted precision against cutoff for each barcode, marking the target, the chosen cutoff and the published threshold, and the cutoff table. |
 | `rates.tsv` | With `--save-rates`: the rates on the grid, with the model and loaded barcodes. |
-| `ivtnorm.log` | Inputs, versions and the checks below. |
+| `ivtunes.log` | Inputs, versions and the checks below. |
 
 ## 6. Checks
 

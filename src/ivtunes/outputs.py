@@ -1,4 +1,4 @@
-"""Writing the outputs of ivtnorm calibrate, and reading saved rates."""
+"""Writing the outputs of ivtunes calibrate, and reading saved rates."""
 from __future__ import annotations
 
 import csv
@@ -42,7 +42,7 @@ def write_rates(r: Run, path: str) -> None:
     rates = r.result.rates
     bcs = r.design.barcodes
     with open(path, "w") as fh:
-        fh.write(f"# ivtnorm rates\n# ivtnorm\t{__version__}\n# model\t{r.pred.model}\n# barcodes\t{','.join(map(str, bcs))}\n"
+        fh.write(f"# IVTunes rates\n# ivtunes\t{__version__}\n# model\t{r.pred.model}\n# barcodes\t{','.join(map(str, bcs))}\n"
                  f"# grid\t{GRID}\n# prior\t{PRIOR}\ntrue\tcalled\tbin\trate\n")
         for a in range(len(bcs)):
             for b in range(len(bcs)):
@@ -79,7 +79,7 @@ def read_rates(path: str, model: str, barcodes: list) -> np.ndarray:
 def write_log(r: Run, path: str, inputs: dict) -> None:
     import numpy, pandas, pysam, scipy
     res = r.result
-    lines = [f"ivtnorm {__version__} (Python {platform.python_version()}, numpy {numpy.__version__}, scipy {scipy.__version__}, "
+    lines = [f"ivtunes {__version__} (Python {platform.python_version()}, numpy {numpy.__version__}, scipy {scipy.__version__}, "
              f"pandas {pandas.__version__}, pysam {pysam.__version__})", ""]
     lines += [f"{k}: {v}" for k, v in inputs.items()]
     lines += ["", f"model: {r.pred.model} ({len(r.pred.barcodes)} barcodes); loaded: {', '.join(_bc(b) for b in r.design.barcodes)}",

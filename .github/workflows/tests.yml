@@ -37,6 +37,6 @@ jobs:
         run: pytest -q
       - name: Example
         run: |
-          ivtnorm calibrate --warpdemux examples/fc1_wdx4/warpdemux --bam examples/fc1_wdx4/reads.bam \
+          ivtunes calibrate --warpdemux examples/fc1_wdx4/warpdemux --bam examples/fc1_wdx4/reads.bam \
             --design examples/fc1_wdx4/design.tsv --target 99.5 --out example_out
           test "$(cut -f4 example_out/cutoffs.tsv | tail -n +2 | paste -sd ' ' -)" = "0.144 0.863 0.829 0.712"

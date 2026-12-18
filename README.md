@@ -1,4 +1,4 @@
-# ivtnorm
+# IVTunes
 
 Sets a confidence cutoff for each barcode of a WarpDemuX run so that the barcode reaches a chosen precision, using IVT controls
 sequenced in the same run (IVT normalisation; Bryson et al., in preparation).
@@ -7,32 +7,32 @@ In development. The design is in [SPEC.md](SPEC.md).
 
 ## Installation
 
-ivtnorm needs Python 3.11 or later and runs on Linux and macOS (pysam, which reads the BAM, does not support Windows; use WSL
+IVTunes needs Python 3.11 or later and runs on Linux and macOS (pysam, which reads the BAM, does not support Windows; use WSL
 there). From a copy of this repository:
 
 ```
 pip install .
 ```
 
-This installs the `ivtnorm` command and its dependencies.
+This installs the `ivtunes` command and its dependencies.
 
 ## Usage
 
 ```
-ivtnorm calibrate --warpdemux wdx_out/ --bam run.bam --design design.tsv --target 99.5 --out ivtnorm_out/
+ivtunes calibrate --warpdemux wdx_out/ --bam run.bam --design design.tsv --target 99.5 --out ivtunes_out/
 ```
 
 `--warpdemux` is the WarpDemuX output folder, `--bam` the reads mapped as below, `--design` the table naming the IVT control on each
 loaded barcode, and `--target` the precision wanted, in percent. The output folder holds the cutoffs (`cutoffs.tsv`), each read's
-barcode at those cutoffs (`assignments.tsv.gz`), a report (`report.pdf`) and a log (`ivtnorm.log`).
+barcode at those cutoffs (`assignments.tsv.gz`), a report (`report.pdf`) and a log (`ivtunes.log`).
 
 To try it on part of run 1 of the paper (WDX4: all of its IVT reads and 5% of its other reads, without read sequences):
 
 ```
-ivtnorm calibrate --warpdemux examples/fc1_wdx4/warpdemux --bam examples/fc1_wdx4/reads.bam --design examples/fc1_wdx4/design.tsv --target 99.5 --out example_out/
+ivtunes calibrate --warpdemux examples/fc1_wdx4/warpdemux --bam examples/fc1_wdx4/reads.bam --design examples/fc1_wdx4/design.tsv --target 99.5 --out example_out/
 ```
 
-The cutoffs should be 0.144, 0.863, 0.829 and 0.712. The example is for trying ivtnorm only; the rates used on your runs must come
+The cutoffs should be 0.144, 0.863, 0.829 and 0.712. The example is for trying IVTunes only; the rates used on your runs must come
 from your own IVT controls.
 
 ### Runs without IVT controls
@@ -79,11 +79,11 @@ misassignment rates at lower cutoffs (the evidence prior).
 python tests/run.py          # or: pip install ".[test]", then pytest
 ```
 
-The regression tests against the paper's analysis run when `IVTNORM_PAPER_ROOT` points to the analysis folder.
+The regression tests against the paper's analysis run when `IVTUNES_PAPER_ROOT` points to the analysis folder.
 
-## Citing ivtnorm
+## Citing IVTunes
 
-If you use ivtnorm, please cite:
+If you use IVTunes, please cite:
 
 Bryson, J. et al. Systematic benchmark of demultiplexing workflows for direct RNA sequencing. In preparation.
 

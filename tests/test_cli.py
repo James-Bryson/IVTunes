@@ -1,4 +1,4 @@
-"""ivtnorm calibrate end to end, on a small simulated run written as WarpDemuX output, a BAM and a design table."""
+"""ivtunes calibrate end to end, on a small simulated run written as WarpDemuX output, a BAM and a design table."""
 import contextlib
 import gzip
 import io
@@ -9,9 +9,9 @@ import tempfile
 import numpy as np
 import pysam
 
-from ivtnorm import calibrate
-from ivtnorm.cli import main
-from ivtnorm.pipeline import run
+from ivtunes import calibrate
+from ivtunes.cli import main
+from ivtunes.pipeline import run
 
 BARCODES = [3, 4, 5, 7]
 CONTIGS = ["IVT_A", "IVT_B", "IVT_C", "IVT_D"]
@@ -72,7 +72,7 @@ def test_calibrate_end_to_end():
         code, out, err = cli("calibrate", "--warpdemux", wdx, "--bam", bam, "--design", design, "--target", "99",
                              "--out", f"{d}/out", "--save-rates", f"{d}/rates.tsv")
         assert code == 0, err
-        assert sorted(os.listdir(f"{d}/out")) == ["assignments.tsv.gz", "cutoffs.tsv", "ivtnorm.log", "report.pdf"]
+        assert sorted(os.listdir(f"{d}/out")) == ["assignments.tsv.gz", "cutoffs.tsv", "ivtunes.log", "report.pdf"]
         assert "WDX4_rna004_v1_0, target 99%" in out
         # the command gives the core's cutoffs
         r = run(wdx, bam, design, 99.0)

@@ -1,4 +1,4 @@
-"""ivtnorm calibrate: from a WarpDemuX folder, a BAM and a design table to per-barcode cutoffs."""
+"""ivtunes calibrate: from a WarpDemuX folder, a BAM and a design table to per-barcode cutoffs."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -72,7 +72,7 @@ def run(warpdemux: str, bam: str, design_path: str, target: float, model: str | 
     agreement = self_check(pred, thresholds)
     if agreement < SELF_CHECK:
         raise ValueError(f"the predictions reproduce WarpDemuX's own calls for only {agreement:.2%} of reads (expected at least "
-                         f"{SELF_CHECK:.1%}); the prediction files may not be in the format ivtnorm expects")
+                         f"{SELF_CHECK:.1%}); the prediction files may not be in the format IVTunes expects")
     reads = classify_reads(bam, design.ivt_index(), wanted=set(pred.read_id), ivt_optional=rates is not None)
     read_class = np.fromiter((reads.classes.get(r, -9) for r in pred.read_id), dtype=int, count=len(pred.read_id))
     ivt, sample = count_calls(pred.barcode, pred.score_bin, read_class, design.barcodes)
