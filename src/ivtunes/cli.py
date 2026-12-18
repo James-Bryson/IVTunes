@@ -10,13 +10,13 @@ from . import __version__
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="ivtunes", description="Per-barcode WarpDemuX cutoffs for a chosen precision, from IVT "
-                                                                  "controls sequenced in the same run.")
+                                                                  "spike-ins sequenced in the same run.")
     parser.add_argument("--version", action="version", version=f"ivtunes {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
     c = sub.add_parser("calibrate", help="set a cutoff per barcode for a target precision")
     c.add_argument("--warpdemux", required=True, metavar="DIR", help="WarpDemuX output folder")
     c.add_argument("--bam", required=True, metavar="FILE", help="reads mapped to the samples' genome and the IVT sequences together")
-    c.add_argument("--design", required=True, metavar="FILE", help="tab-separated: barcode, ivt_contig and optionally sample")
+    c.add_argument("--design", required=True, metavar="FILE", help="tab-separated: barcode, ivt and optionally sample")
     c.add_argument("--target", required=True, type=float, metavar="PERCENT", help="target precision in percent, e.g. 99.5")
     c.add_argument("--model", metavar="NAME", help="WarpDemuX model, if the output folder has no command.json")
     c.add_argument("--rates", metavar="FILE", help="rates saved from a run with the same model and loaded barcodes")

@@ -49,7 +49,7 @@ def simulated_run(d, seed=0, proportions=(0.45, 0.15, 0.14, 0.26), ivt_per_barco
             a.query_sequence, a.cigarstring = "A" * 100, "100M"
             out.write(a)
     with open(os.path.join(d, "design.tsv"), "w") as fh:
-        fh.write("barcode\tivt_contig\tsample\n" + "".join(f"bc{b:02d}\t{c}\ts{i + 1}\n" for i, (b, c) in enumerate(zip(BARCODES, CONTIGS))))
+        fh.write("barcode\tivt\tsample\n" + "".join(f"bc{b:02d}\t{c}\ts{i + 1}\n" for i, (b, c) in enumerate(zip(BARCODES, CONTIGS))))
     return os.path.join(d, "wdx"), os.path.join(d, "run.bam"), os.path.join(d, "design.tsv")
 
 
@@ -134,7 +134,7 @@ def test_errors_are_reported_plainly():
         code, _, err = cli(*args, "--design", design, "--target", "150")
         assert code == 1 and "between 50 and 100" in err
         with open(f"{d}/typo.tsv", "w") as fh:
-            fh.write("barcode\tivt_contig\nbc03\tIVT_A\nbc04\tIVT_b\nbc05\tIVT_C\nbc07\tIVT_D\n")
+            fh.write("barcode\tivt\nbc03\tIVT_A\nbc04\tIVT_b\nbc05\tIVT_C\nbc07\tIVT_D\n")
         code, _, err = cli(*args, "--design", f"{d}/typo.tsv", "--target", "99")
         assert code == 1 and "['IVT_b'] are not in the BAM" in err
         with open(f"{d}/rates.tsv", "w") as fh:
@@ -151,12 +151,12 @@ def test_design_mistakes_are_caught():
         args = ["calibrate", "--warpdemux", wdx, "--bam", bam, "--target", "99", "--out", f"{d}/out"]
         # two IVTs swapped between their barcodes: an error naming the table
         with open(f"{d}/swapped.tsv", "w") as fh:
-            fh.write("barcode\tivt_contig\nbc03\tIVT_B\nbc04\tIVT_A\nbc05\tIVT_C\nbc07\tIVT_D\n")
+            fh.write("barcode\tivt\nbc03\tIVT_B\nbc04\tIVT_A\nbc05\tIVT_C\nbc07\tIVT_D\n")
         code, _, err = cli(*args, "--design", f"{d}/swapped.tsv")
         assert code == 1 and "IVT_B is on bc03 in the design table" in err and "called bc04" in err
         # a loaded barcode left out: the run goes ahead with a warning
         with open(f"{d}/short.tsv", "w") as fh:
-            fh.write("barcode\tivt_contig\nbc03\tIVT_A\nbc04\tIVT_B\nbc05\tIVT_C\n")
+            fh.write("barcode\tivt\nbc03\tIVT_A\nbc04\tIVT_B\nbc05\tIVT_C\n")
         code, out, err = cli(*args, "--design", f"{d}/short.tsv")
         assert code == 0, err
         assert "bc07 receives" in out and "is not in the design table" in out
@@ -166,7 +166,7 @@ def test_design_mistakes_are_caught():
 
 
 def test_rates_from_another_run_need_no_ivt_sequences():
-    # a run without IVT controls, mapped to the genome alone: an error with its own rates, the same cutoffs with saved ones
+    # a run without IVT spike-ins, mapped to the genome alone: an error with its own rates, the same cutoffs with saved ones
     with tempfile.TemporaryDirectory() as d:
         wdx, bam, design = simulated_run(d, ivt_per_barcode=1000, sample_reads=10000)
         args = ["calibrate", "--warpdemux", wdx, "--design", design, "--target", "99"]
@@ -189,9 +189,9 @@ def test_rates_from_another_run_need_no_ivt_sequences():
         assert code == 0, err
         assert [r["cutoff"] for r in read_tsv(f"{d}/out2/cutoffs.tsv")] == [r["cutoff"] for r in read_tsv(f"{d}/out/cutoffs.tsv")]
         assert "in the BAM" not in out
-        # some IVT contigs present and others not is a typo in the design table, with or without saved rates
+        # some IVT sequences present and others not is a typo in the design table, with or without saved rates
         with open(f"{d}/typo.tsv", "w") as fh:
-            fh.write("barcode\tivt_contig\nbc03\tIVT_A\nbc04\tIVT_b\nbc05\tIVT_C\nbc07\tIVT_D\n")
+            fh.write("barcode\tivt\nbc03\tIVT_A\nbc04\tIVT_b\nbc05\tIVT_C\nbc07\tIVT_D\n")
         code, _, err = cli("calibrate", "--warpdemux", wdx, "--design", f"{d}/typo.tsv", "--target", "99", "--bam", bam,
                            "--out", f"{d}/out3", "--rates", f"{d}/rates.tsv")
         assert code == 1 and "['IVT_b'] are not in the BAM" in err

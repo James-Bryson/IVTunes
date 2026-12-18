@@ -9,3 +9,10 @@ out/
 .venv/
 devdata/
 example_out/
+
+# written by the walkthrough (examples/walkthrough)
+examples/walkthrough/genome/
+examples/walkthrough/reference.fa
+examples/walkthrough/run.bam
+examples/walkthrough/run.bam.bai
+examples/walkthrough/ivtunes_out/

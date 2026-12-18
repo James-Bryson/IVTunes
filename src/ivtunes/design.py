@@ -1,4 +1,4 @@
-"""The design table: one line per loaded barcode, naming the IVT contig on that barcode."""
+"""The design table: one line per loaded barcode, naming the IVT paired with that barcode (its name in the reference)."""
 from __future__ import annotations
 
 import csv
@@ -21,7 +21,7 @@ class Design:
     samples: list
 
     def ivt_index(self) -> dict:
-        """IVT contig -> position of its barcode in the design."""
+        """IVT name -> position of its barcode in the design."""
         return {c: i for i, c in enumerate(self.ivt_contigs)}
 
     def check_barcodes(self, model_barcodes) -> None:
@@ -37,8 +37,8 @@ def read_design(path) -> Design:
     if not rows:
         raise ValueError(f"{path}: empty design table")
     header = [h.strip().lower() for h in rows[0]]
-    if header[:2] != ["barcode", "ivt_contig"]:
-        raise ValueError(f"{path}: the table must be tab-separated, with 'barcode' and 'ivt_contig' as its first columns; found {rows[0][:2]}")
+    if header[:2] != ["barcode", "ivt"]:
+        raise ValueError(f"{path}: the table must be tab-separated, with 'barcode' and 'ivt' as its first columns; found {rows[0][:2]}")
     with_sample = len(header) > 2 and header[2] == "sample"
     barcodes, contigs, samples = [], [], []
     for r in rows[1:]:
@@ -47,7 +47,7 @@ def read_design(path) -> Design:
         barcodes.append(barcode_number(r[0]))
         contigs.append(r[1].strip())
         samples.append(r[2].strip() if with_sample and len(r) > 2 and r[2].strip() else f"bc{barcodes[-1]:02d}")
-    for what, values in (("barcode", barcodes), ("IVT contig", contigs)):
+    for what, values in (("barcode", barcodes), ("IVT", contigs)):
         dup = sorted({v for v in values if values.count(v) > 1})
         if dup:
             raise ValueError(f"{path}: {what} listed more than once: {dup}")

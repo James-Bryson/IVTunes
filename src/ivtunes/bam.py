@@ -25,8 +25,8 @@ def classify_reads(bam_path: str, ivt_index: dict, wanted: set | None = None, iv
         references = set(bam.references)
         missing = [c for c in ivt_index if c not in references]
         if missing and not (ivt_optional and len(missing) == len(ivt_index)):
-            raise ValueError(f"IVT contigs {missing} are not in the BAM's reference ({len(bam.references)} contigs). The IVT "
-                             f"sequences must be part of the reference the reads are mapped to (e.g. awk 1 genome.fa ivt_controls.fa > "
+            raise ValueError(f"IVT sequences {missing} are not in the BAM's reference ({len(bam.references)} sequences). The IVT "
+                             f"sequences must be part of the reference the reads are mapped to (e.g. awk 1 genome.fa ivt_sequences.fa > "
                              f"reference.fa, then map again); if they are, check that the design table uses the names in the FASTA "
                              f"headers")
         for r in bam.fetch(until_eof=True):

@@ -40,17 +40,17 @@ def test_barcode_names():
 
 def test_design_table():
     with tempfile.TemporaryDirectory() as d:
-        write(f"{d}/design.tsv", "barcode\tivt_contig\tsample\nWDX_bc03\tIVT_A\tleaf\nbc04\tIVT_B\t\n# a comment\n7\tIVT_C\troot\n")
+        write(f"{d}/design.tsv", "barcode\tivt\tsample\nWDX_bc03\tIVT_A\tleaf\nbc04\tIVT_B\t\n# a comment\n7\tIVT_C\troot\n")
         design = read_design(f"{d}/design.tsv")
         assert design.barcodes == [3, 4, 7] and design.ivt_contigs == ["IVT_A", "IVT_B", "IVT_C"]
         assert design.samples == ["leaf", "bc04", "root"] and design.ivt_index() == {"IVT_A": 0, "IVT_B": 1, "IVT_C": 2}
-        write(f"{d}/dup.tsv", "barcode\tivt_contig\nbc03\tIVT_A\nbc03\tIVT_B\n")
+        write(f"{d}/dup.tsv", "barcode\tivt\nbc03\tIVT_A\nbc03\tIVT_B\n")
         with raises(ValueError, "more than once"):
             read_design(f"{d}/dup.tsv")
         write(f"{d}/bad.tsv", "bc\tivt\nbc03\tIVT_A\n")
         with raises(ValueError, "first columns"):
             read_design(f"{d}/bad.tsv")
-        write(f"{d}/spaces.tsv", "barcode  ivt_contig\nbc03  IVT_A\nbc04  IVT_B\n")
+        write(f"{d}/spaces.tsv", "barcode  ivt\nbc03  IVT_A\nbc04  IVT_B\n")
         with raises(ValueError, "tab-separated"):
             read_design(f"{d}/spaces.tsv")
 
@@ -89,7 +89,7 @@ def test_warpdemux_predictions():
 
 def test_design_against_model():
     with tempfile.TemporaryDirectory() as d:
-        write(f"{d}/design.tsv", "barcode\tivt_contig\nbc03\tIVT_A\nbc08\tIVT_B\n")
+        write(f"{d}/design.tsv", "barcode\tivt\nbc03\tIVT_A\nbc08\tIVT_B\n")
         with raises(ValueError, r"\[8\] are not among"):
             read_design(f"{d}/design.tsv").check_barcodes([3, 4, 5, 7])
 

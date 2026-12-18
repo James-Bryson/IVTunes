@@ -3,7 +3,7 @@
 ## 1. Purpose
 
 IVTunes sets a confidence cutoff for each barcode of a WarpDemuX run so that the barcode reaches a chosen precision. It uses IVT
-control RNAs sequenced in the same run (IVT normalisation; Bryson et al., in preparation). The precision of each barcode at every
+spike-ins sequenced in the same run (IVT normalisation; Bryson et al., in preparation). The precision of each barcode at every
 cutoff is predicted from two quantities measured in the run:
 
 - transfer rates, the rates at which the IVT reads of each barcode are called as each loaded barcode at every cutoff
@@ -16,7 +16,7 @@ Sample reads are used only through their calls, so no ground truth is needed for
 - WarpDemuX RNA004 models. WDX4 and WDX10 are validated, WDX4b, WDX4c and WDX6 run with a warning, and the rRNA and tRNA models
   are rejected.
 - Any number of loaded barcodes (validated with four).
-- Every loaded barcode needs an IVT control, unless rates from another run are supplied (3.5).
+- Every loaded barcode needs an IVT spike-in, unless rates from another run are supplied (3.5).
 - No SeqTagger support. In the paper's data its IVT reads held too few misassigned reads to estimate the rates at high targets.
 
 ## 3. Usage and inputs
@@ -42,7 +42,7 @@ reference, otherwise sample reads with no better target can map to them with hig
 Tab-separated, one line per loaded barcode. The `sample` column is optional and only labels the output.
 
 ```
-barcode	ivt_contig	sample
+barcode	ivt	sample
 bc03	IVT_A	sample_1
 bc04	IVT_B	sample_2
 bc05	IVT_C	sample_3
@@ -73,8 +73,8 @@ class is reject have no prediction. The score is `confidence_score`, binned at 0
 score >= `c`.
 
 4.2 Read sets. Primary alignments with MAPQ >= 60 and an aligned query length of at least 80% of the read. IVT reads are those
-aligned to an `ivt_contig` and carry that contig's barcode. Sample reads are the other reads that pass. Reads that fail are left out of
-the calibration but are still assigned in the output.
+aligned to a sequence named in the `ivt` column and carry the barcode paired with it. Sample reads are the other reads that pass.
+Reads that fail are left out of the calibration but are still assigned in the output.
 
 4.3 Counts. In-panel calls are predictions to a loaded barcode. `K[a, b, c]` is the number of IVT reads of barcode `a` called `b`
 with score >= `c`, and `m[b, c]` the number of sample reads called `b` with score >= `c`.
@@ -139,8 +139,10 @@ Warnings
 ## 7. Example files
 
 - `examples/design_template.tsv`
-- `examples/ivt_controls.fa`, the four IVT sequences used in the paper
+- `examples/ivt_sequences.fa`, the four IVT sequences used in the paper
 - `examples/fc1_wdx4/`, part of run 1 of the paper (WDX4): all IVT reads and 5% of the other reads, without read sequences
+- `examples/walkthrough/`, basecalled reads of the same run for the README's walkthrough: all IVT reads, and sample reads from one
+  chromosome of each species, with WarpDemuX's output for them and the design table
 
 ## 8. Tests
 
